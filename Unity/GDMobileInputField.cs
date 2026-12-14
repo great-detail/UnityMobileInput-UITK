@@ -541,6 +541,13 @@ namespace Mopsicus.AG.Modified
 
             mConfig.TextColor = mInputObject.resolvedStyle.color;
             mConfig.Align = mInputObject.resolvedStyle.unityTextAlign.ToString();
+            mConfig.BackgroundColor = mInputObject.resolvedStyle.backgroundColor;
+            mConfig.Multiline = mInputObject.multiline;
+            PrepareNativeInputType();
+        }
+
+        private void PrepareNativeInputType()
+        {
             mConfig.InputType = mInputObject.isPasswordField ? "Password" : "Standard";
             mConfig.ContentType = mInputObject.isPasswordField
                 ? "Password"
@@ -554,10 +561,7 @@ namespace Mopsicus.AG.Modified
                     TouchScreenKeyboardType.NamePhonePad => "Name",
                     _ => "Standard"
                 };
-            mConfig.BackgroundColor = mInputObject.resolvedStyle.backgroundColor;
-            mConfig.Multiline = mInputObject.multiline;
             mConfig.KeyboardType = mInputObject.keyboardType.ToString();
-            mConfig.InputType = mInputObject.isPasswordField ? "Password" : "Standard";
         }
 
         /// <summary>
@@ -636,7 +640,7 @@ namespace Mopsicus.AG.Modified
             if (mIsMobileInputCreated && mInputObject != null)
             {
                 // We need to re-create the native view to update the input type (Password/Standard)
-                PrepareNativeEdit();
+                PrepareNativeInputType();
                 RecreateNativeEdit();
             }
 #endif
@@ -724,6 +728,7 @@ namespace Mopsicus.AG.Modified
             mIsMobileInputCreated = true;
             if (!mIsVisibleOnCreate)
             {
+                mIsVisibleOnCreate = true;
                 SetVisible(false);
             }
 
